@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | default: site.title }}</title>
+<meta name="description" content="{{ page.description | default: site.description }}">
+<style>
+  body { max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 17px/1.65 system-ui, -apple-system, sans-serif; color: #1a1a1a; }
+  h1 { font-size: 1.8rem; line-height: 1.25; } h2 { margin-top: 2.2rem; font-size: 1.3rem; }
+  a { color: #0a58ca; } code { font-size: .9em; } .mermaid { margin: 1.5rem 0; text-align: center; }
+  nav { font-size: .9rem; margin-bottom: 2rem; } footer { margin-top: 3rem; font-size: .85rem; color: #666; }
+  @media (prefers-color-scheme: dark) { body { background: #111; color: #e6e6e6; } a { color: #6ea8fe; } }
+</style>
+</head>
+<body>
+<nav><a href="{{ '/' | relative_url }}">Karolis Lesevičius</a></nav>
+{{ content }}
+<footer>Karolis Lesevičius · <a href="https://github.com/krkakrka">GitHub</a></footer>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  document.querySelectorAll('pre > code.language-mermaid').forEach(c => {
+    const d = document.createElement('div'); d.className = 'mermaid'; d.textContent = c.textContent;
+    c.closest('div.highlighter-rouge, pre').replaceWith(d);
+  });
+  mermaid.initialize({ startOnLoad: false, theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default' });
+  await mermaid.run();
+</script>
+</body>
+</html>
